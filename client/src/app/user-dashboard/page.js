@@ -389,7 +389,7 @@ export default function UserDashboardPage() {
 									</div>
 
 									<div
-										className={`px-4 py-3 rounded-xl text-center font-black text-2xl border mb-6 shadow-inner ${interview.feedback?.overallScore >= 80 ? "bg-green-900/20 text-green-400 border-green-500/20" : interview.feedback?.overallScore >= 60 ? "bg-yellow-900/20 text-yellow-400 border-yellow-500/20" : "bg-red-900/20 text-red-400 border-red-500/20"}`}>
+										className={`px-4 py-3 rounded-xl text-center font-black text-2xl border mb-6 shadow-inner ${interview.feedback?.overallScore >= 8 ? "bg-green-900/20 text-green-400 border-green-500/20" : interview.feedback?.overallScore >= 6 ? "bg-yellow-900/20 text-yellow-400 border-yellow-500/20" : "bg-red-900/20 text-red-400 border-red-500/20"}`}>
 										{interview.feedback?.overallScore || 0}{" "}
 										<span className="text-sm opacity-50 font-bold">
 											/ 10
