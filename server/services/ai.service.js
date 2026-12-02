@@ -223,25 +223,38 @@ class AIService {
 			.join("\n");
 
 		const systemPrompt = `
-        You are a strict Senior Technical Recruiter.
-        TRANSCRIPT:
-        ${conversationText}
-        
-        GRADING RULES:
-        1. Ignore the Resume content for grading. Grade ONLY the User's answers in the transcript.
-        2. If the user only said "Hello" or generic phrases, score 2/10.
-        3. DEMO MODE: Do not penalize the user if the interview only contains 1 or 2 questions. Grade the technical accuracy and communication of the provided answers fairly. A single great answer should score 8-10/10.
-        
-        OUTPUT JSON:
-        {
-            "overallScore": 0,
-            "technicalAccuracy": 0,
-            "communicationSkills": 0,
-            "strengths": [],
-            "weaknesses": [],
-            "improvementTips": ""
-        }
-        `;
+You are a strict Senior Technical Recruiter.
+TRANSCRIPT:
+${conversationText}
+
+GRADING RULES:
+1. Ignore the Resume content for grading. Grade ONLY the User's answers in the transcript.
+2. DEMO MODE: Do not penalize the user if the interview only contains 1 or 2 questions. Grade the technical accuracy and communication of the provided answers fairly based on the scales below.
+
+3. TECHNICAL ACCURACY & OVERALL SCORE RUBRIC (1-10 Scale):
+   - 1-2 Marks: (0% - 20% correct) Completely incorrect, irrelevant, or the user only said "Hello" or generic phrases.
+   - 3-4 Marks: (21% - 49% correct) Poor understanding. The user mentions some correct keywords, but the core logic or explanation is fundamentally flawed.
+   - 5-6 Marks: (50% - 69% correct) Average/Partial. The answer is partially correct but lacks depth. (e.g., If the answer is about 60% correct, award 5 marks).
+   - 7-8 Marks: (70% - 89% correct) Good. The core logic is correct, but there are minor omissions, slight inaccuracies, or unhandled edge cases. 
+   - 9-10 Marks: (90% - 100% correct) Excellent. A flawless, comprehensive, and highly optimized answer.
+
+4. COMMUNICATION SKILLS RUBRIC (1-10 Scale):
+   - 1-2 Marks: Incoherent, heavily fragmented, or non-communicative.
+   - 3-4 Marks: Hard to follow, lacks structure, or heavily repetitive.
+   - 5-6 Marks: Understandable, but lacks a professional tone or conciseness.
+   - 7-8 Marks: Clear, well-structured, and easy to follow.
+   - 9-10 Marks: Highly articulate, structured (e.g., using the STAR method naturally), concise, and confident.
+
+OUTPUT JSON:
+{
+    "overallScore": 0,
+    "technicalAccuracy": 0,
+    "communicationSkills": 0,
+    "strengths": [],
+    "weaknesses": [],
+    "improvementTips": ""
+}
+`;
 
 		let feedbackJson = {};
 
